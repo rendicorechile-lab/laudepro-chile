@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="LaudePro Chile — Sistema profesional de proyección de letras e himnos para iglesias. Gratuito, sin internet, control desde el celular."/>
+<meta name="keywords" content="laudepro, proyección iglesia, himnos, letras canciones, chile, proyector iglesia"/>
+<meta property="og:title" content="LaudePro Chile"/>
+<meta property="og:description" content="Proyecta letras de himnos y canciones en tu iglesia. Control desde el celular, sin internet."/>
+<meta property="og:type" content="website"/>
+<title>LaudePro Chile — Proyección para Iglesias</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0b0d14;--panel:#131620;--panel2:#1a1f30;
+  --border:#252a3d;--acc:#4f8ef7;--acc2:#7c5cbf;
+  --text:#dde4f5;--muted:#7a86a8;
+  --green:#2ecc71;--yellow:#f1c40f;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;}
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(79,142,247,0.15) 0%,transparent 70%),
+             radial-gradient(ellipse at 80% 80%,rgba(124,92,191,0.12) 0%,transparent 60%),
+             #0b0d14;
+  text-align:center;padding:60px 24px 80px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234f8ef7' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity:0.4;
+}
+.hero-logo{
+  width:80px;height:80px;border-radius:20px;
+  background:linear-gradient(135deg,#4f8ef7,#7c5cbf);
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;margin:0 auto 24px;
+  box-shadow:0 8px 32px rgba(79,142,247,0.4);
+  position:relative;
+}
+.hero h1{font-size:clamp(32px,6vw,64px);font-weight:900;letter-spacing:-2px;margin-bottom:8px;position:relative;}
+.hero h1 span{color:var(--acc);}
+.hero .sub{font-size:clamp(14px,2vw,20px);color:var(--muted);max-width:560px;margin:0 auto 36px;position:relative;}
+.hero .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;position:relative;}
+.badge{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;border:1px solid;}
+.badge.blue{background:rgba(79,142,247,.12);border-color:rgba(79,142,247,.35);color:var(--acc);}
+.badge.purple{background:rgba(124,92,191,.12);border-color:rgba(124,92,191,.35);color:#c084fc;}
+.badge.green{background:rgba(46,204,113,.12);border-color:rgba(46,204,113,.35);color:var(--green);}
+.badge.yellow{background:rgba(241,196,15,.12);border-color:rgba(241,196,15,.35);color:var(--yellow);}
+.btn-download{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--acc);color:#fff;
+  padding:16px 36px;border-radius:12px;
+  font-size:17px;font-weight:800;text-decoration:none;
+  box-shadow:0 6px 24px rgba(79,142,247,0.45);
+  transition:all .2s;position:relative;
+}
+.btn-download:hover{background:#3a7be0;transform:translateY(-2px);box-shadow:0 10px 32px rgba(79,142,247,0.55);}
+.btn-download .size{font-size:11px;font-weight:500;opacity:.8;}
+.btn-secondary-link{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--muted);text-decoration:none;font-size:14px;
+  padding:10px 20px;border-radius:8px;border:1px solid var(--border);
+  margin-left:12px;transition:all .2s;
+}
+.btn-secondary-link:hover{color:var(--text);border-color:var(--acc);}
+.hero-btns{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;position:relative;}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:12px;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+
+/* ── FEATURES ─────────────────────────────────────── */
+.section{padding:80px 24px;max-width:1100px;margin:0 auto;}
+.section-title{text-align:center;margin-bottom:48px;}
+.section-title h2{font-size:clamp(22px,3vw,36px);font-weight:900;margin-bottom:10px;}
+.section-title p{color:var(--muted);font-size:15px;max-width:500px;margin:0 auto;}
+.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.feature{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:28px 24px;
+  transition:border-color .2s, transform .2s;
+}
+.feature:hover{border-color:var(--acc);transform:translateY(-3px);}
+.feature-icon{font-size:36px;margin-bottom:14px;}
+.feature h3{font-size:16px;font-weight:700;margin-bottom:8px;}
+.feature p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ── COMO FUNCIONA ───────────────────────────────── */
+.how-section{background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 24px;}
+.how-inner{max-width:800px;margin:0 auto;}
+.steps{display:flex;flex-direction:column;gap:16px;margin-top:40px;}
+.step{display:flex;gap:18px;align-items:flex-start;}
+.step-num{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,#4f8ef7,#7c5cbf);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:900;margin-top:2px;
+}
+.step-body h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.step-body p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ── CAPTURAS ────────────────────────────────────── */
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:40px;}
+.screen{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;}
+.screen-emoji{font-size:48px;margin-bottom:12px;}
+.screen h4{font-size:14px;font-weight:700;margin-bottom:6px;}
+.screen p{font-size:12px;color:var(--muted);}
+
+/* ── ACTIVACION ──────────────────────────────────── */
+.activation{
+  background:linear-gradient(135deg,rgba(79,142,247,0.08),rgba(124,92,191,0.08));
+  border:1px solid rgba(79,142,247,0.2);
+  border-radius:20px;padding:48px 32px;text-align:center;margin:0 auto;max-width:700px;
+}
+.activation h2{font-size:24px;font-weight:900;margin-bottom:12px;}
+.activation p{color:var(--muted);font-size:14px;margin-bottom:28px;line-height:1.7;}
+.activation-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:32px;text-align:left;}
+.act-step{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.act-step .num{font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.act-step p{font-size:12px;color:var(--muted);line-height:1.5;}
+.contact-cards{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.contact-card{
+  display:flex;align-items:center;gap:10px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;padding:14px 20px;text-decoration:none;color:var(--text);
+  transition:border-color .2s;font-size:14px;
+}
+.contact-card:hover{border-color:var(--acc);}
+.contact-card .icon{font-size:22px;}
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer{
+  background:var(--panel);border-top:1px solid var(--border);
+  padding:36px 24px;text-align:center;
+}
+footer .logo-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;}
+footer .logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#4f8ef7,#7c5cbf);display:flex;align-items:center;justify-content:center;font-size:16px;}
+footer .logo-name{font-size:16px;font-weight:800;}
+footer .logo-name span{color:var(--acc);}
+footer p{font-size:12px;color:var(--muted);}
+
+/* ── NAV ─────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(11,13,20,0.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:54px;
+}
+.nav-logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;text-decoration:none;color:var(--text);}
+.nav-logo span{color:var(--acc);}
+.nav-logo .nav-icon{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#4f8ef7,#7c5cbf);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.nav-links{display:flex;gap:20px;align-items:center;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .15s;}
+.nav-links a:hover{color:var(--text);}
+.nav-dl{background:var(--acc);color:#fff;padding:7px 16px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;transition:background .15s;}
+.nav-dl:hover{background:#3a7be0;}
+@media(max-width:600px){.nav-links{display:none;}.hero{padding-top:80px;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-icon">🎵</div>
+    Laude<span>Pro</span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Funciones</a>
+    <a href="#como">¿Cómo funciona?</a>
+    <a href="#activacion">Activación</a>
+    <a href="#contacto">Contacto</a>
+    <a class="nav-dl" href="https://drive.google.com/uc?export=download&id=1jAXRVKMCLM187b9vGCv42glWGA2WQrLv">Descargar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo">🎵</div>
+  <h1>Laude<span>Pro</span> Chile</h1>
+  <p class="sub">Sistema profesional de proyección de letras e himnos para iglesias. Gratuito, sin internet y con control desde el teléfono.</p>
+  <div class="badges">
+    <span class="badge blue">🖥 Windows</span>
+    <span class="badge purple">📱 Control desde el celular</span>
+    <span class="badge green">✅ Sin internet</span>
+    <span class="badge yellow">🎶 Himnario incluido</span>
+  </div>
+  <div class="hero-btns">
+    <a class="btn-download" href="https://drive.google.com/uc?export=download&id=1jAXRVKMCLM187b9vGCv42glWGA2WQrLv">
+      ⬇ Descargar LaudePro
+      <span class="size">v2.0 · Windows · ~122 MB</span>
+    </a>
+    <a class="btn-secondary-link" href="#como">¿Cómo funciona?</a>
+  </div>
+  <div class="scroll-hint">▼ Ver más</div>
+</div>
+
+<!-- FEATURES -->
+<div id="features">
+  <div class="section">
+    <div class="section-title">
+      <h2>Todo lo que necesita tu iglesia</h2>
+      <p>Diseñado para facilitar la alabanza y la predicación en cada culto.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">📽</div>
+        <h3>Proyección profesional</h3>
+        <p>Muestra las letras en el proyector con texto grande, claro y legible. El CORO aparece destacado en amarillo para que el coro lo siga fácilmente.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📱</div>
+        <h3>Control desde el celular</h3>
+        <p>El líder de alabanza controla todo desde su teléfono. Sin cables, sin instalar aplicaciones. Solo conectarse al Wi-Fi de la iglesia.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎶</div>
+        <h3>Himnario completo</h3>
+        <p>Incluye himnos IUMP, alabanzas especiales y coros. Importa tus propias canciones desde archivos de texto o PowerPoint.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📖</div>
+        <h3>Biblia Reina-Valera</h3>
+        <p>Proyecta versículos directamente. Incluye RV1960 y RV1909. Busca cualquier libro por nombre con un solo campo de texto.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌐</div>
+        <h3>Sin internet</h3>
+        <p>Todo funciona en la red local de tu iglesia. Perfecto para zonas sin buena conexión. Solo necesitas Wi-Fi local.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📢</div>
+        <h3>Avisos rápidos</h3>
+        <p>Proyecta un mensaje urgente desde el celular en segundos. Ideal para avisos de vehículos, llamados o anuncios durante el culto.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎵</div>
+        <h3>Reproductor de música</h3>
+        <p>Reproduce música de fondo mientras proyecta las letras. Controla el volumen desde el teléfono.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🖼</div>
+        <h3>Presentaciones y fotos</h3>
+        <p>Proyecta presentaciones PowerPoint, fotos desde el PC o imágenes enviadas desde el teléfono.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">✨</div>
+        <h3>Temas y fondos</h3>
+        <p>Personaliza el fondo del proyector con temas de colores o tus propias imágenes. Incluye temas diseñados para iglesias.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<div class="how-section" id="como">
+  <div class="how-inner">
+    <div class="section-title">
+      <h2>¿Cómo funciona?</h2>
+      <p>En menos de 5 minutos tu iglesia está proyectando.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Descarga e instala</h4>
+          <p>Descarga el archivo ZIP, extráelo en una carpeta y abre <strong>LaudePro.exe</strong>. No requiere instalación.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Conecta el proyector</h4>
+          <p>Conecta el HDMI al PC y al proyector. Selecciona <strong>"Extender pantallas"</strong> en Windows. LaudePro abre la proyección automáticamente en la pantalla secundaria.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Conecta el celular</h4>
+          <p>Haz clic en <strong>📱 Control QR</strong>, escanea el código con el teléfono y ya puedes controlar todo desde ahí.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Selecciona y proyecta</h4>
+          <p>Busca un himno o canción, haz clic en <strong>Proyectar</strong> y la letra aparece en el proyector. Avanza con las flechas del teclado o desde el celular.</p>
+        </div>
+      </div>
+    </div>
+    <div class="screens">
+      <div class="screen">
+        <div class="screen-emoji">🖥</div>
+        <h4>Panel principal</h4>
+        <p>Busca canciones, organiza el orden del culto y previsualiza cada diapositiva antes de proyectar.</p>
+      </div>
+      <div class="screen">
+        <div class="screen-emoji">📺</div>
+        <h4>Proyección</h4>
+        <p>La letra se ajusta automáticamente al tamaño de la pantalla. El CORO se destaca en amarillo.</p>
+      </div>
+      <div class="screen">
+        <div class="screen-emoji">📱</div>
+        <h4>Control remoto</h4>
+        <p>El líder de alabanza controla todo desde su teléfono en tiempo real sin levantarse del lugar.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVACION -->
+<div style="padding:80px 24px;" id="activacion">
+  <div class="activation">
+    <h2>🔑 Activación gratuita</h2>
+    <p>LaudePro es <strong style="color:var(--text)">completamente gratuito</strong> para las iglesias. Solo requiere un código de activación vinculado a tu PC para proteger el programa. El proceso toma menos de 5 minutos.</p>
+    <div class="activation-steps">
+      <div class="act-step">
+        <div class="num">Paso 1</div>
+        <p>Descarga e instala LaudePro. Al abrirlo por primera vez aparece la pantalla de activación.</p>
+      </div>
+      <div class="act-step">
+        <div class="num">Paso 2</div>
+        <p>Copia el <strong style="color:var(--text)">Código del Equipo</strong> que aparece en pantalla.</p>
+      </div>
+      <div class="act-step">
+        <div class="num">Paso 3</div>
+        <p>Envíalo por WhatsApp o correo al administrador y recibirás tu código en minutos.</p>
+      </div>
+      <div class="act-step">
+        <div class="num">Paso 4</div>
+        <p>Ingresa el código → <strong style="color:var(--text)">¡Listo!</strong> LaudePro queda activado permanentemente en ese PC.</p>
+      </div>
+    </div>
+    <div class="contact-cards" id="contacto">
+      <a class="contact-card" href="https://wa.me/56977185368?text=Hola,%20quiero%20activar%20LaudePro.%20Mi%20código%20de%20equipo%20es:">
+        <span class="icon">💬</span>
+        <div>
+          <div style="font-weight:700;font-size:13px;">WhatsApp</div>
+          <div style="font-size:12px;color:var(--muted);">+56 9 7718 5368</div>
+        </div>
+      </a>
+      <a class="contact-card" href="mailto:SELMERTRABAJO91@GMAIL.COM?subject=Activación LaudePro&body=Hola, quiero activar LaudePro. Mi código de equipo es:">
+        <span class="icon">✉️</span>
+        <div>
+          <div style="font-weight:700;font-size:13px;">Correo</div>
+          <div style="font-size:12px;color:var(--muted);">SELMERTRABAJO91@GMAIL.COM</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-row">
+    <div class="logo-icon">🎵</div>
+    <div class="logo-name">Laude<span>Pro</span> Chile</div>
+  </div>
+  <p>Sistema de proyección para iglesias · Gratuito · Sin internet · Control desde el celular</p>
+  <p style="margin-top:8px;">Contacto: <a href="mailto:SELMERTRABAJO91@GMAIL.COM" style="color:var(--acc);text-decoration:none;">SELMERTRABAJO91@GMAIL.COM</a> · <a href="https://wa.me/56977185368" style="color:var(--acc);text-decoration:none;">+56 9 7718 5368</a></p>
+</footer>
+
+</body>
+</html>
